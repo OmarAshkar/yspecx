@@ -1,0 +1,9 @@
+AGE:
+  long: Age
+  long.plot: Age is in years
+  type: numeric
+  unit: years
+WEIGHT:
+  long: Body weight
+  type: numeric
+  unit: kg

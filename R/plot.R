@@ -22,6 +22,13 @@
 #'   `"long"` or `"short"` selects that specification field, including units.
 #'   An error is raised if the requested field is unavailable for a plotted
 #'   specification variable, unless a custom label overrides it.
+#' @param domain `NULL` (default) keeps the specification as given. Otherwise,
+#'   the name of a specification namespace, passed to [yspec::ys_namespace()]
+#'   before labels are chosen. Requires `spec`.
+#' @param parse `NULL` (default) keeps axis and legend titles as plain text.
+#'   `"exp"` wraps each title in an expression, so plotmath can be used.
+#'   `"tex"` converts each title with [latex2exp::TeX()]. Facet strips are
+#'   always plain text.
 #' @return A relabelled plot, or a list of relabelled plots.
 #' @export
 ysx_plt_relab <- function(
@@ -30,11 +37,25 @@ ysx_plt_relab <- function(
   labs = list(),
   facet_labels = list(),
   var_map = character(),
-  label_type = NULL
+  label_type = NULL,
+  domain = NULL,
+  parse = NULL
 ) {
   stopifnot(is.null(spec) || inherits(spec, "yspec"))
   if (!is.null(label_type)) {
     label_type <- match.arg(label_type, c("long", "short"))
+  }
+  if (!is.null(parse)) {
+    parse <- match.arg(parse, c("exp", "tex"))
+    if (identical(parse, "tex")) {
+      rlang::check_installed("latex2exp", reason = "to use `parse = \"tex\"`.")
+    }
+  }
+  if (!is.null(domain)) {
+    if (is.null(spec)) {
+      stop("`domain` requires `spec`.", call. = FALSE)
+    }
+    spec <- yspec::ys_namespace(spec, domain)
   }
   valid_labels <- function(labels) {
     (is.list(labels) || is.character(labels)) &&
@@ -71,7 +92,8 @@ ysx_plt_relab <- function(
       labs = labs,
       facet_labels = facet_labels,
       var_map = var_map,
-      label_type = label_type
+      label_type = label_type,
+      parse = parse
     ))
   }
   stopifnot(inherits(x, "ggplot"))
@@ -90,7 +112,7 @@ ysx_plt_relab <- function(
   for (aesthetic in unique(names(mappings))) {
     variable <- rlang::as_label(mappings[[aesthetic]])
     if (variable %in% names(labels)) {
-      titles[[aesthetic]] <- labels[[variable]]
+      titles[[aesthetic]] <- format_title(labels[[variable]], parse)
     }
   }
   x <- x + do.call(ggplot2::labs, titles)
@@ -129,6 +151,17 @@ ysx_plt_relab <- function(
   x$facet <- ggplot2::ggproto(NULL, facet)
   x$facet$params$labeller <- strip_labeller
   x
+}
+
+# Title for a plot label. `parse = "exp"` makes an expression, and `"tex"`
+# converts LaTeX with latex2exp; `NULL` keeps the plain string.
+format_title <- function(label, parse) {
+  switch(
+    if (is.null(parse)) "plain" else parse,
+    plain = label,
+    exp = as.expression(label),
+    tex = latex2exp::TeX(label)
+  )
 }
 
 # Label for each plotted variable: custom `labs` first, then the spec field

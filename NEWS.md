@@ -9,6 +9,7 @@
 - (feat) `ysx_ungroup()`: Remove all `group` settings from a specification, so no column defines groups.
 - (feat) `ysx_regroup()`: Remove all existing `group` settings from a specification and mark new group columns.
 - (feat) `ysx_plt_relab()`: Relabel plot axes, legend titles and facet strips from yspec, with custom variable and facet-level labels, plot-to-spec variable mappings, and validated long/short label selection.
+- (feat) `ysx_plt_relab()`: New `domain` argument selects a specification namespace with `yspec::ys_namespace()`. New `parse` argument formats axis and legend titles as expressions (`"exp"`) or as LaTeX via `latex2exp::TeX()` (`"tex"`); facet strips stay plain text.
 - (feat) `ys_sort_spec_vars()`: Order a loaded specification to match data frame columns while preserving metadata and unmatched specification variables.
 - (fix) `ys_write()`: Accept `.yml` output paths. Preserve coded-value labels and write reloadable metadata when saving loaded or sorted specifications.
 - (feat) `ysx_factors()`: Extend yspec factor conversion with per-variable `dots$order` settings of `first` (default) or `biggest` (decreasing frequency), retaining unused levels and specification order for ties. Warns when values that are not in the specification become `NA`.

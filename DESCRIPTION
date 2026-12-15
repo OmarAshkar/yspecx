@@ -21,6 +21,7 @@ Remotes:
     github::metrumresearchgroup/yspec
 Suggests: 
     knitr,
+    latex2exp,
     rmarkdown,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
