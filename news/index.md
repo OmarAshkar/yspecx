@@ -51,6 +51,14 @@
   custom variable and facet-level labels, plot-to-spec variable
   mappings, and validated long/short label selection.
 - (feat)
+  [`ysx_plt_relab()`](https://omarashkar.github.io/yspecx/reference/ysx_plt_relab.md):
+  New `domain` argument selects a specification namespace with
+  [`yspec::ys_namespace()`](https://metrumresearchgroup.github.io/yspec/reference/ys_namespace.html).
+  New `parse` argument formats axis and legend titles as expressions
+  (`"exp"`) or as LaTeX via
+  [`latex2exp::TeX()`](https://www.stefanom.io/latex2exp/reference/TeX.html)
+  (`"tex"`); facet strips stay plain text.
+- (feat)
   [`ys_sort_spec_vars()`](https://omarashkar.github.io/yspecx/reference/ys_sort_spec_vars.md):
   Order a loaded specification to match data frame columns while
   preserving metadata and unmatched specification variables.

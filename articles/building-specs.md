@@ -35,7 +35,7 @@ df_to_yspec(
   varcodelist = "codes",
   output = path
 )
-#> YAML file created: /tmp/RtmpiRk9g4/file1b22a5fe78f.yaml
+#> YAML file created: /tmp/RtmplDUPCK/file1edc6a7df59c.yaml
 spec <- yspec::ys_load(path)
 names(spec)
 #> [1] "WEIGHT" "SEX"    "AGE"    "ID"
